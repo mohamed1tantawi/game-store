@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-white text-center">
+
+<div class="container mt-5">
+<h2>Login / Register</h2>
+
+<input id="email" class="form-control mb-2" placeholder="Email">
+<input id="pass" type="password" class="form-control mb-2" placeholder="Password">
+
+<button class="btn btn-success" onclick="login()">Login</button>
+<button class="btn btn-primary" onclick="register()">Register</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+
+
+
+
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAO0DR6ViyXaThi2Kog0Geg_8k4U8FRyoA",
+  authDomain: "game-store-a2855.firebaseapp.com",
+  projectId: "game-store-a2855",
+  storageBucket: "game-store-a2855.firebasestorage.app",
+  messagingSenderId: "406044426879",
+  appId: "1:406044426879:web:96efbf789d3519f945354a"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+
+
+
+
+
+
+
+
+
+
+
+
+const auth = getAuth(app);
+
+window.login = ()=>{
+  signInWithEmailAndPassword(auth,email.value,pass.value)
+  .then(()=> location.href="index.html")
+  .catch(e=> alert(e.message));
+};
+
+window.register = ()=>{
+  const userEmail = email.value.trim();
+   createUserWithEmailAndPassword(auth, userEmail, pass.value)
+  .then(()=> alert("Account Created"))
+  .catch(e=> alert(e.message));
+};
+
+
+
+import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const db = getFirestore(app);
+
+createUserWithEmailAndPassword(auth,email.value,pass.value)
+.then(async(user)=>{
+  await addDoc(collection(db,"users"),{
+    email: email.value
+  });
+});
+</script>
+
+</body>
+</html>
